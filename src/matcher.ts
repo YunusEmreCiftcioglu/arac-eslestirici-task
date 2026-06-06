@@ -18,19 +18,22 @@ export function eslestir(
   return { markaKey, modelKey };
 }
 
+function bastakiPozitifSayiyiAl(value: string): string | null {
+  const normalized = value.replace(/ - /g, '-');
+  const firstToken = normalized.split(/[-\s]/)[0].trim();
+  const digits = firstToken.replace(/\D/g, '');
+
+  if (digits.length === 0) return null;
+
+  const n = parseInt(digits, 10);
+  return n > 0 ? n.toString() : null;
+}
+
 function resolveMarka(store: DropdownStore, aracMarkaKodu: string): string | null {
   const normalized = aracMarkaKodu.replace(/ - /g, '-');
 
-  // --- Bastaki sayisal kodu cikar ---
-  const firstToken = normalized.split(/[-\s]/)[0].trim();
-  const digits = firstToken.replace(/\D/g, '');
-  let code: string | null = null;
-  if (digits.length > 0) {
-    const n = parseInt(digits, 10);
-    if (n > 0) {
-      code = n.toString().padStart(3, '0');
-    }
-  }
+const bastakiSayi = bastakiPozitifSayiyiAl(aracMarkaKodu);
+const code = bastakiSayi ? bastakiSayi.padStart(3, '0') : null;
 
   if (code) {
     const byCode = store.markalar.find((m) => m.key === code);
@@ -78,20 +81,14 @@ function resolveModel(
 
   if (kismiAdEslesmesi) return kismiAdEslesmesi.key;
 
-  const normalized = params.arac_marka_tipi.replace(/ - /g, '-');
-  const firstToken = normalized.split(/[-\s]/)[0].trim();
-  const digits = firstToken.replace(/\D/g, '');
+  const bastakiSayi = bastakiPozitifSayiyiAl(params.arac_marka_tipi);
 
-  if (digits.length > 0) {
-    const n = parseInt(digits, 10);
+if (bastakiSayi) {
+  const fullCode = markaKey + bastakiSayi.padStart(3, '0');
+  const byCode = models.find((m) => m.key === fullCode);
 
-    if (n > 0) {
-      const fullCode = markaKey + n.toString().padStart(3, '0');
-      const byCode = models.find((m) => m.key === fullCode);
-
-      if (byCode) return byCode.key;
-    }
-  }
+  if (byCode) return byCode.key;
+}
 
   return null;
 }
