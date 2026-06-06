@@ -1,0 +1,30 @@
+{
+  "_aciklama": "Bir sigorta portalindaki arac dropdown'larinin sadelestirilmis bir kopyasi. Gercek portalda her marka secilince ilgili model listesi yuklenir. Model option'larinin display degeri 'MODEL ADI | ARAC_KODU' formatindadir; key ise portalin dahili anahtaridir.",
+  "markalar": [
+    { "key": "053", "value": "FORD" },
+    { "key": "114", "value": "PEUGEOT" },
+    { "key": "052", "value": "FIAT" },
+    { "key": "100", "value": "TOFAS-FIAT" },
+    { "key": "019", "value": "SEAT" }
+  ],
+  "modeller": {
+    "053": [
+      { "key": "053123", "value": "FOCUS 1.6 TDCI | 053123" },
+      { "key": "053210", "value": "FIESTA TREND | 053210" }
+    ],
+    "114": [
+      { "key": "114307", "value": "307 SW 2.0 | 114307" },
+      { "key": "114825", "value": "307 XR BREAK 1.6 | 114825" },
+      { "key": "114301", "value": "208 ACTIVE | 114301" }
+    ],
+    "052": [
+      { "key": "052050", "value": "EGEA 1.4 FIRE | 052050" }
+    ],
+    "100": [
+      { "key": "100420", "value": "DOBLO COMBI 1.6 | 100420" }
+    ],
+    "019": [
+      { "key": "019015", "value": "LEON 1.6 TDI | 019015" }
+    ]
+  }
+}
