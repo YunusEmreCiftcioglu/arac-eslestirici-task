@@ -58,22 +58,40 @@ function resolveModel(
   const models = store.modeller[markaKey] ?? [];
   if (models.length === 0) return null;
 
-  // --- arac_marka_tipi bastaki sayisal kodu cikar ---
+  if (params.arac_kodu) {
+    const aracKoduylaEslesme = models.find((m) => m.key === params.arac_kodu);
+    if (aracKoduylaEslesme) return aracKoduylaEslesme.key;
+  }
+
+  const arananModelAdi = params.arac_marka_tipi.trim().toUpperCase();
+
+  const tamAdEslesmesi = models.find((m) => {
+    const modelAdi = m.value.split('|')[0].trim().toUpperCase();
+    return modelAdi === arananModelAdi;
+  });
+
+  if (tamAdEslesmesi) return tamAdEslesmesi.key;
+
+  const kismiAdEslesmesi = models.find((m) =>
+    m.value.toUpperCase().includes(arananModelAdi)
+  );
+
+  if (kismiAdEslesmesi) return kismiAdEslesmesi.key;
+
   const normalized = params.arac_marka_tipi.replace(/ - /g, '-');
   const firstToken = normalized.split(/[-\s]/)[0].trim();
   const digits = firstToken.replace(/\D/g, '');
 
   if (digits.length > 0) {
     const n = parseInt(digits, 10);
+
     if (n > 0) {
       const fullCode = markaKey + n.toString().padStart(3, '0');
       const byCode = models.find((m) => m.key === fullCode);
+
       if (byCode) return byCode.key;
     }
   }
 
-  // Kod ile bulunamadi -> isimle ara
-  const upper = params.arac_marka_tipi.toUpperCase();
-  const byName = models.find((m) => m.value.toUpperCase().includes(upper));
-  return byName ? byName.key : null;
+  return null;
 }
