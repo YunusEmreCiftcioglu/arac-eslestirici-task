@@ -22,7 +22,7 @@ export function normalizeDate(input: string): string | null {
   if (parts.length !== 3) {
     // Ayraçsiz "ddMMyyyy" formati olabilir
     if (/^\d{8}$/.test(s)) {
-      return `${s.slice(0, 2)}.${s.slice(2, 4)}.${s.slice(3)}`;
+      return `${s.slice(0, 2)}.${s.slice(2, 4)}.${s.slice(4)}`;
     }
     return null;
   }
